@@ -22,29 +22,42 @@ The project includes four Random Forest models:
 - Kidney disease
 - Liver disease
 
-## Requirements
+## Machine-learning algorithm
 
-- Python 3.10 or later
-- pip
+MediCheck uses the **Random Forest Classifier** algorithm from scikit-learn for all four disease predictions.
 
-## Run the project
+Random Forest creates many decision trees from the training data. Each tree makes a prediction, and the final result is selected by majority vote. This approach works well for health data because it can use several numeric inputs together, such as age, glucose, blood pressure, and lab-test values.
 
-Open a terminal in this project folder and run:
+For each disease, the model receives the values entered in the form and returns one of two classes:
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
-```
+- `1` - High Risk
+- `0` - Low Risk
 
-If `python` is not recognised, use:
+## Datasets
 
-```powershell
-py app.py
-```
+The datasets used to train the models are included in the `datasets/` folder.
 
-Then open http://127.0.0.1:5000 in your browser.
+| Prediction | Dataset file | Records | High-risk records | Low-risk records |
+|---|---|---:|---:|---:|
+| Diabetes | `diabetes.csv` | 768 | 305 | 463 |
+| Heart disease | `heart.csv` | 800 | 460 | 340 |
+| Liver disease | `liver.csv` | 583 | 575 | 8 |
+| Kidney disease | `kidney.csv` | 600 | 572 | 28 |
+
+Each dataset contains health details and a known outcome label. The label is used while training so the model can learn patterns associated with the two result classes.
+
+## Model evaluation
+
+Each dataset was split into 80% training data and 20% test data with a stratified split. The following results were recorded in `train_models.ipynb`:
+
+| Model | Test records | Accuracy | Important finding |
+|---|---:|---:|---|
+| Diabetes | 154 | 100.0% | Promising result, but it needs validation with new unseen data. |
+| Heart disease | 160 | 100.0% | Promising result, but it needs validation with new unseen data. |
+| Liver disease | 117 | 98.3% | Did not identify either of the two low-risk test records. |
+| Kidney disease | 120 | 95.8% | Identified only 1 of 6 low-risk test records. |
+
+Accuracy alone is not enough for medical-risk prediction. The liver and kidney datasets have very few low-risk records, so their high accuracy scores are affected by class imbalance. Macro F1 scores in the notebook are 0.50 for liver and 0.63 for kidney, showing that these models need improvement.
 
 ## How to use it
 

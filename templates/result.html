@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediCheck Result — {{ disease_title }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f8fb;
+        }
+
+        nav {
+            background: white;
+            padding: 20px 8%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            color: #159895;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .result-card {
+            width: 100%;
+            max-width: 620px;
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        h1 {
+            color: #243b53;
+            margin-bottom: 6px;
+        }
+
+        .disease-label {
+            color: #64748b;
+            margin-top: 0;
+            margin-bottom: 28px;
+            font-size: 15px;
+        }
+
+        /* Risk badge */
+        .risk-badge {
+            display: inline-block;
+            margin: 0 auto 20px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .high-risk {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 2px solid #fca5a5;
+        }
+
+        .low-risk {
+            background: #dcfce7;
+            color: #16a34a;
+            border: 2px solid #86efac;
+        }
+
+        .result-icon {
+            font-size: 52px;
+            margin-bottom: 14px;
+        }
+
+        /* Message */
+        .result-message {
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        /* Doctor consultation box */
+        .consult-box {
+            padding: 18px 20px;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 1.65;
+            font-size: 14.5px;
+            margin-bottom: 28px;
+        }
+
+        .consult-box.urgent {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+            color: #7c2d12;
+        }
+
+        .consult-box.routine {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            color: #14532d;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #159895;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+
+        .buttons a:hover {
+            background: #0f7774;
+        }
+
+        .buttons a.secondary {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .buttons a.secondary:hover {
+            background: #e2e8f0;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MediCheck</div>
+</nav>
+
+<div class="container">
+
+    <div class="result-card">
+
+        <!-- Icon -->
+        {% if risk_class == "high-risk" %}
+        <div class="result-icon">🔴</div>
+        {% else %}
+        <div class="result-icon">🟢</div>
+        {% endif %}
+
+        <h1>Prediction Result</h1>
+        <p class="disease-label">{{ disease_title }} Risk Assessment</p>
+
+        <!-- Risk badge (FIXED: was {{ prediction }}) -->
+        <div class="risk-badge {{ risk_class }}">
+            {{ risk }}
+        </div>
+
+        <!-- Short message -->
+        <p class="result-message">{{ message }}</p>
+
+        <!-- Doctor consultation box -->
+        {% if consult_doctor %}
+        <div class="consult-box urgent">
+            {{ consult_message }}
+        </div>
+        {% else %}
+        <div class="consult-box routine">
+            {{ consult_message }}
+        </div>
+        {% endif %}
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+            ⚕️ <strong>Medical Disclaimer:</strong> MediCheck is designed for
+            basic health awareness and educational purposes only. This prediction
+            is <strong>not a medical diagnosis</strong>. Always consult a licensed
+            healthcare professional for proper evaluation, diagnosis, and treatment.
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <a href="/predict/{{ disease }}">Check Again</a>
+            <a href="/" class="secondary">← Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
